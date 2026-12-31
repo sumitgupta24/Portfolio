@@ -58,27 +58,15 @@ Playwright tests the production build at desktop (1440px), tablet (768px), and m
 
 ## Deployment
 
-The repository currently lists Vercel as its homepage and also has a legacy GitHub Pages deployment. Both build configurations are included. Live hosting settings are not changed by this PR.
+Keep the existing Vercel project and production URL: **https://sumitgupta.vercel.app**. This revamp does not require a new project or domain.
 
 ### Vercel
 
-`vercel.json` selects Vite, `npm ci`, `npm run build`, and `dist/`. Use the repository root as the project root and Node 22. Keep `VITE_BASE_PATH` unset for a root-domain deployment. Review a branch preview before merging.
+`vercel.json` selects Vite, `npm ci`, `npm run build`, and `dist/`. Use the repository root as the project root and Node 22. Keep `VITE_BASE_PATH` unset. Live project settings and domain assignments are not changed by this PR.
 
-### GitHub Pages
+In the existing Vercel project's Git settings, keep this repository linked with `main` as the production branch. If Git integration is enabled, the revamp branch receives a preview deployment and merging the reviewed PR updates the same production URL. Check the preview before merging. Merging is left to the owner.
 
-Before merging, change **Settings → Pages → Build and deployment → Source** from **Deploy from a branch** to **GitHub Actions**. This is necessary because the source is now a Vite application that must be built. Leaving the legacy source in place would publish the unbuilt entry point.
-
-The Pages workflow builds with `VITE_BASE_PATH=/Portfolio/` and publishes `dist/` after a push to `main`. The same workflow can be run manually from `main`. It cannot deploy the revamp branch. For a future custom domain or user-site repository, change the workflow base path to `/`.
-
-For a local Pages build in PowerShell:
-
-```powershell
-$env:VITE_BASE_PATH = '/Portfolio/'
-npm run build
-npm run preview
-# Open http://127.0.0.1:4173/Portfolio/
-Remove-Item Env:VITE_BASE_PATH
-```
+The repository also has a legacy GitHub Pages site, but Vercel is the deployment target for this revamp. There is no Pages publishing workflow. The legacy Pages setting serves source files and will not build the React application; it can be disabled separately if it is no longer used.
 
 See the [official Vite deployment guide](https://vite.dev/guide/static-deploy) for hosting details.
 
