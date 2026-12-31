@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { profile } from '../config/profile'
+import { ThemeToggle } from '../theme/ThemeToggle'
 import './layout.css'
 
 const links = [
@@ -67,16 +68,6 @@ export function Header() {
           </span>
           <span className="sr-only">Back to top</span>
         </a>
-        <button
-          ref={toggle}
-          className="menu-toggle"
-          onClick={() => setOpen(!open)}
-          aria-expanded={open}
-          aria-controls="primary-navigation"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-        >
-          {open ? <X size={23} /> : <Menu size={23} />}
-        </button>
         <nav
           id="primary-navigation"
           className={`primary-navigation ${open ? 'is-open' : ''}`}
@@ -97,6 +88,19 @@ export function Header() {
             Résumé <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         </nav>
+        <div className="header-actions">
+          <ThemeToggle />
+          <button
+            ref={toggle}
+            className="menu-toggle"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-controls="primary-navigation"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+          >
+            {open ? <X size={23} /> : <Menu size={23} />}
+          </button>
+        </div>
       </div>
     </header>
   )

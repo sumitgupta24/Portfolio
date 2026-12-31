@@ -13,6 +13,12 @@ The portfolio introduces Sumit as a product engineer who works across mobile int
 
 Manrope carries headings and the name; DM Sans carries reading text. Both are self-hosted variable fonts. Headings are large, closely spaced, and left aligned. No external font request is required.
 
+## Theme extension
+
+Dark is the first-visit default. Its foundation is deep slate `#141a23`, raised surfaces `#1c2430`, soft white `#edf0f5`, slate text `#a9b3c2`, and a lighter blue accent `#94adff`. The diagram keeps its cobalt canvas so white text stays readable. Project frames use muted versions of their existing lavender, sand, ice, and sage colors; screenshots and photographs retain their original colors.
+
+Both themes use shared semantic tokens for text, surfaces, borders, buttons, tags, and project frames. The header control is available at all screen widths. Saved selections override the dark default before rendering, independently of the device's color preference. Blocked storage does not prevent switching themes.
+
 ## Layout
 
 ```text

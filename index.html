@@ -1,9 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f8f9f6" />
+    <meta name="theme-color" content="#141a23" />
+    <script>
+      ;(() => {
+        let theme = 'dark'
+        try {
+          const saved = localStorage.getItem('portfolio-theme')
+          if (saved === 'light' || saved === 'dark') theme = saved
+        } catch {
+          // The default remains usable when browser storage is unavailable.
+        }
+        document.documentElement.dataset.theme = theme
+        document
+          .querySelector('meta[name="theme-color"]')
+          .setAttribute('content', theme === 'dark' ? '#141a23' : '#f8f9f6')
+      })()
+    </script>
     <meta
       name="description"
       content="Sumit Gupta, Software Development Engineer I at Vutto. Building consumer products and scalable systems with Go, React Native, Node.js, PostgreSQL, AWS, and Next.js."

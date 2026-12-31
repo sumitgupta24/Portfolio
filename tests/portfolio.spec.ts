@@ -132,10 +132,48 @@ test('navigation and reduced motion work at every viewport', async ({ page }, te
   )
 })
 
-test('has no WCAG A or AA accessibility violations', async ({ page }) => {
+test('dark is the first-visit default and theme selection survives reload', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' })
   await page.goto('./')
-  const audit = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-    .analyze()
-  expect(audit.violations).toEqual([])
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#141a23')
+  const toggle = page.getByRole('button', { name: 'Switch to light mode' })
+  await toggle.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#f8f9f6')
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  await page.getByRole('button', { name: 'Switch to dark mode' }).click()
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
 })
+
+test('theme switching works when browser storage is blocked', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', {
+      get: () => {
+        throw new DOMException('Storage blocked', 'SecurityError')
+      },
+      configurable: true,
+    })
+  })
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await page.goto('./')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  await page.getByRole('button', { name: 'Switch to light mode' }).click()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  expect(errors).toEqual([])
+})
+
+for (const theme of ['dark', 'light'] as const) {
+  test(`has no WCAG A or AA accessibility violations in ${theme} mode`, async ({ page }) => {
+    await page.goto('./')
+    if (theme === 'light') await page.getByRole('button', { name: 'Switch to light mode' }).click()
+    const audit = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze()
+    expect(audit.violations).toEqual([])
+  })
+}

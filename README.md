@@ -2,6 +2,8 @@
 
 A complete React + Vite + TypeScript rebuild of the original static portfolio. The site includes an interactive engineering stack, Vutto experience, filterable projects, education, coding profiles, and direct contact actions.
 
+Dark mode is the default on a first visit. The sun/moon control beside the navigation switches between dark and light themes and remembers the selection in browser storage. A small head script restores the theme before rendering. If storage is blocked, the toggle still works for the current visit.
+
 ## Run locally
 
 Use Node.js 22.12 or newer (CI uses Node 22) and npm.
@@ -54,7 +56,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Playwright tests the production build at desktop (1440px), tablet (768px), and mobile (390px) widths. It checks role dates, asset and résumé responses, diagram selection, project categories/archive, clipboard success/failure, keyboard navigation, reduced motion, horizontal overflow, and WCAG A/AA rules through axe. Screenshots and traces are written to ignored test output directories. Chromium mobile emulation is not a substitute for physical iOS/Android testing.
+Playwright tests the production build at desktop (1440px), tablet (768px), and mobile (390px) widths. It checks role dates, asset and résumé responses, diagram selection, project categories/archive, clipboard success/failure, keyboard navigation, reduced motion, horizontal overflow, theme defaults/persistence/blocked storage, and WCAG A/AA rules in both themes through axe. Screenshots and traces are written to ignored test output directories. Chromium mobile emulation is not a substitute for physical iOS/Android testing.
 
 ## Deployment
 

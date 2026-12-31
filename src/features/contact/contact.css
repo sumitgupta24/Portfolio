@@ -1,5 +1,5 @@
 .contact-section {
-  background: #2146c7;
+  background: var(--contact-bg);
   color: #fff;
   padding-block: 64px 44px;
 }

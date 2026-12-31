@@ -3,19 +3,66 @@
 
 :root {
   font-family: 'DM Sans Variable', sans-serif;
-  color: #222930;
-  background: #f8f9f6;
+  color: var(--ink);
+  background: var(--paper);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  --display: 'Manrope Variable', sans-serif;
+  --cobalt: #224be5;
+}
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #141a23;
+  --ink: #edf0f5;
+  --muted: #a9b3c2;
+  --blue: #94adff;
+  --line: #333e4e;
+  --orange: #f5926f;
+  --surface: #1c2430;
+  --surface-hover: #293447;
+  --header: rgb(20 26 35 / 94%);
+  --tag-bg: #252f3d;
+  --tag-text: #c1cbd8;
+  --button-bg: #dfe7ff;
+  --button-text: #192745;
+  --button-hover: #c2d2ff;
+  --accent-surface: #27375c;
+  --preview-lavender: #30364d;
+  --preview-sand: #3c3832;
+  --preview-ice: #293c48;
+  --preview-sage: #303d35;
+  --preview-label: #d2d9e4;
+  --chrome: #242d3a;
+  --diagram-surface: #1c263b;
+  --contact-bg: #192d70;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
   --paper: #f8f9f6;
   --ink: #222930;
   --muted: #606971;
   --blue: #224be5;
-  --blue-dark: #1938ad;
   --line: #dce0db;
   --orange: #c74b27;
-  --display: 'Manrope Variable', sans-serif;
+  --surface: #eef1eb;
+  --surface-hover: #e0e6db;
+  --header: rgb(248 249 246 / 94%);
+  --tag-bg: #eef0eb;
+  --tag-text: #4b535c;
+  --button-bg: #222930;
+  --button-text: #fff;
+  --button-hover: #3b4650;
+  --accent-surface: #eaf0ff;
+  --preview-lavender: #dedff0;
+  --preview-sand: #e9e2d5;
+  --preview-ice: #d8e5eb;
+  --preview-sage: #dce4d3;
+  --preview-label: #545d69;
+  --chrome: #fafbf9;
+  --diagram-surface: #eff3ff;
+  --contact-bg: #2146c7;
 }
 * {
   box-sizing: border-box;
@@ -126,9 +173,9 @@ button {
   align-items: center;
   gap: 16px;
   padding: 15px 22px;
-  border: 1px solid var(--ink);
-  background: var(--ink);
-  color: white;
+  border: 1px solid var(--button-bg);
+  background: var(--button-bg);
+  color: var(--button-text);
   border-radius: 7px;
   font-size: 0.875rem;
   font-weight: 600;
@@ -137,7 +184,7 @@ button {
     transform 0.2s;
 }
 .button:hover {
-  background: #3b4650;
+  background: var(--button-hover);
   transform: translateY(-2px);
 }
 .button--light {
@@ -146,7 +193,7 @@ button {
   border-color: var(--line);
 }
 .button--light:hover {
-  background: #e9ece6;
+  background: var(--surface-hover);
 }
 .text-link {
   display: inline-flex;
@@ -172,9 +219,9 @@ button {
 .tag-list li {
   font-size: 0.75rem;
   padding: 6px 10px;
-  background: #eef0eb;
+  background: var(--tag-bg);
   border-radius: 5px;
-  color: #4b535c;
+  color: var(--tag-text);
 }
 .sr-only {
   position: absolute;
@@ -194,8 +241,8 @@ button {
   z-index: 100;
   transform: translateY(-160%);
   padding: 12px;
-  background: var(--ink);
-  color: white;
+  background: var(--button-bg);
+  color: var(--button-text);
   border-radius: 6px;
 }
 .skip-link:focus {

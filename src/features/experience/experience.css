@@ -3,7 +3,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 24px;
-  background: #eef1eb;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 24px 28px;
@@ -41,7 +41,7 @@
   display: flex;
   gap: 9px;
   align-items: center;
-  color: #526050;
+  color: var(--muted);
   font-size: 0.75rem;
   white-space: nowrap;
 }
@@ -66,7 +66,7 @@
   position: absolute;
   top: 6px;
   left: 0;
-  border: 1px solid #a7b2ba;
+  border: 1px solid var(--muted);
   width: 9px;
   height: 9px;
   border-radius: 50%;
@@ -74,7 +74,7 @@
 .is-current .timeline-marker {
   border-color: var(--blue);
   background: var(--blue);
-  box-shadow: 0 0 0 4px #e4eaff;
+  box-shadow: 0 0 0 4px var(--accent-surface);
 }
 .current-badge {
   display: flex;
@@ -85,7 +85,7 @@
   font-size: 0.67rem;
   color: var(--blue);
   padding: 4px 9px;
-  background: #eaf0ff;
+  background: var(--accent-surface);
   border-radius: 4px;
 }
 .experience-details h3 {
@@ -103,7 +103,7 @@
   margin: 23px 0;
   padding-left: 17px;
   max-width: 650px;
-  color: #4e5862;
+  color: var(--muted);
   font-size: 0.86rem;
   line-height: 1.8;
 }
@@ -112,7 +112,7 @@
   margin-block: 10px;
 }
 .contribution-list li::marker {
-  color: #9ba8be;
+  color: var(--muted);
   font-size: 0.7em;
 }
 .experience-note {
