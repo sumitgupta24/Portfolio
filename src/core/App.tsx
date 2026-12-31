@@ -1,3 +1,6 @@
+import { Header } from './layout/Header'
+import { Hero } from '../features/home/Hero'
+
 export function App() {
-  return <main className="container"><h1>Sumit Gupta</h1><p>Software engineer. Building what's next.</p></main>
+  return <><Header /><main id="main" tabIndex={-1}><Hero /></main></>
 }
