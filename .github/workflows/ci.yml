@@ -1,0 +1,41 @@
+name: Portfolio checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, 'revamp/**', 'feat/**', 'fix/**', 'chore/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - name: Build for the GitHub Pages subpath
+        run: npm run build
+        env:
+          VITE_BASE_PATH: /Portfolio/
+      - name: Verify assets in the Pages subpath build
+        run: npm run test:e2e -- --project=desktop --grep='renders professional history'
+        env:
+          PLAYWRIGHT_BASE_PATH: /Portfolio/
