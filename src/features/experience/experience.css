@@ -1,0 +1,37 @@
+.company-strip { display: flex; justify-content: space-between; align-items: center; gap: 24px; background: #eef1eb; border: 1px solid var(--line); border-radius: 10px; padding: 24px 28px; }
+.company-identity { display: flex; align-items: center; gap: 17px; }
+.company-mark { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; background: #263f34; color: #edf6b3; font-family: var(--display); font-size: 2rem; font-weight: 700; letter-spacing: -.1em; padding-right: 5px; }
+.company-identity h3 { font-size: 1.3rem; letter-spacing: -.04em; }
+.company-identity p { color: var(--muted); font-size: .78rem; margin-top: 4px; }
+.company-tenure { display: flex; gap: 9px; align-items: center; color: #526050; font-size: .75rem; white-space: nowrap; }
+.experience-timeline { padding-inline: 28px; }
+.experience-row { display: grid; grid-template-columns: 1fr 2fr; gap: 64px; padding: 48px 0; border-bottom: 1px solid var(--line); }
+.experience-date { position: relative; font-size: .78rem; color: var(--muted); padding-left: 22px; line-height: 1.8; }
+.timeline-marker { position: absolute; top: 6px; left: 0; border: 1px solid #a7b2ba; width: 9px; height: 9px; border-radius: 50%; }
+.is-current .timeline-marker { border-color: var(--blue); background: var(--blue); box-shadow: 0 0 0 4px #e4eaff; }
+.current-badge { display: flex; gap: 6px; align-items: center; width: fit-content; margin-top: 14px; font-size: .67rem; color: var(--blue); padding: 4px 9px; background: #eaf0ff; border-radius: 4px; }
+.experience-details h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -.035em; }
+.experience-summary { margin-top: 10px; color: var(--muted); font-size: .86rem; line-height: 1.6; }
+.contribution-list { margin: 23px 0; padding-left: 17px; max-width: 650px; color: #4e5862; font-size: .86rem; line-height: 1.8; }
+.contribution-list li { padding-left: 6px; margin-block: 10px; }
+.contribution-list li::marker { color: #9ba8be; font-size: .7em; }
+.experience-note { display: grid; grid-template-columns: 1fr 2fr; gap: 64px; padding: 28px 28px 0; }
+.experience-note > span { color: var(--muted); font-size: .75rem; }
+.experience-note p { font-size: .86rem; line-height: 1.75; max-width: 520px; }
+@media (max-width: 900px) {
+  .experience-row, .experience-note { grid-template-columns: 1fr 2.3fr; gap: 30px; }
+  .experience-timeline { padding-inline: 10px; }
+  .experience-note { padding-inline: 10px; }
+}
+@media (max-width: 600px) {
+  .company-strip { padding: 20px; align-items: start; flex-direction: column; gap: 17px; }
+  .company-identity { gap: 12px; }
+  .company-identity p { font-size: .7rem; }
+  .company-tenure { font-size: .7rem; margin-left: 60px; }
+  .experience-row { grid-template-columns: 1fr; gap: 20px; padding-block: 32px; }
+  .experience-date { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .current-badge { margin-top: 0; }
+  .experience-details h3 { font-size: 1.12rem; }
+  .experience-note { display: block; }
+  .experience-note p { margin-top: 10px; }
+}
