@@ -4,5 +4,7 @@ import { App } from './core/App'
 import './core/styles/global.css'
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode><App /></StrictMode>,
+  <StrictMode>
+    <App />
+  </StrictMode>,
 )
